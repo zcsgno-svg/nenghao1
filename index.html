@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>工程平台能耗数据驾驶舱</title>
+  <style>
+    :root {
+      --bg: #edf2f4;
+      --panel: #ffffff;
+      --ink: #102033;
+      --muted: #66788c;
+      --line: #d8e2ea;
+      --teal: #0f766e;
+      --blue: #146C94;
+      --orange: #D07A18;
+      --green: #2A7D5F;
+      --red: #B6424A;
+      --shadow: 0 18px 40px rgba(28, 46, 63, .10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    .app {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 22px 18px;
+      background: #14313c;
+      color: #e6f3f2;
+    }
+    .brand { padding: 8px 8px 18px; border-bottom: 1px solid rgba(255,255,255,.16); }
+    .brand b { display: block; font-size: 18px; }
+    .brand span { display: block; margin-top: 6px; font-size: 12px; color: #a8c7c3; }
+    nav { display: grid; gap: 8px; margin-top: 20px; }
+    nav a {
+      color: #e6f3f2;
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    nav a:hover { background: rgba(255,255,255,.10); }
+    main { min-width: 0; padding: 22px; }
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    h1, h2, h3 { margin: 0; letter-spacing: 0; }
+    h1 { font-size: clamp(28px, 3vw, 42px); line-height: 1.1; }
+    .subtitle { margin-top: 8px; color: var(--muted); max-width: 860px; overflow-wrap: anywhere; }
+    .mobile-break { display: none; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    button, .file-link {
+      border: 1px solid var(--teal);
+      background: var(--teal);
+      color: #fff;
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .file-link { background: #fff; color: var(--teal); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      min-height: 126px;
+    }
+    .kpi span { color: var(--muted); font-size: 13px; }
+    .kpi strong { display: block; margin-top: 8px; font-size: 36px; line-height: 1; }
+    .kpi em { display: block; color: var(--muted); font-style: normal; margin-top: 6px; }
+    .kpi b { font-size: 14px; padding: 6px 8px; border-radius: 6px; background: #f5f8fa; }
+    .up { color: var(--red); }
+    .down { color: var(--green); }
+    .flat { color: var(--muted); }
+    .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(380px, .9fr); gap: 16px; margin-bottom: 18px; }
+    .panel, .project-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+      min-width: 0;
+    }
+    .panel-head, .chart-title, .project-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .panel-head span, .chart-title span, .project-head span { color: var(--muted); font-size: 13px; }
+    .chart { width: 100%; height: 380px; }
+    .mini-chart { width: 100%; height: 230px; }
+    svg { display: block; width: 100%; height: 100%; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; min-width: 780px; background: #fff; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; font-size: 14px; }
+    th:first-child, td:first-child { text-align: left; }
+    thead th { background: #123f4a; color: white; }
+    tbody tr:nth-child(even) td { background: #f5faf9; }
+    .insights { display: grid; gap: 10px; }
+    .insight {
+      border-left: 4px solid var(--teal);
+      background: #f7fbfa;
+      padding: 12px;
+      border-radius: 0 7px 7px 0;
+      color: #31465a;
+    }
+    .project-panel { margin-bottom: 16px; }
+    .project-badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+    .project-badges b {
+      border: 1px solid var(--line);
+      background: #f7fafb;
+      padding: 7px 9px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .project-chart-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .chart-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fbfcfd;
+      min-width: 0;
+    }
+    .chart-note { color: var(--muted); font-size: 13px; margin-top: 8px; }
+    .method-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .method {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 14px;
+    }
+    .method b { display: block; margin-bottom: 6px; }
+    .method span { color: var(--muted); font-size: 13px; }
+    footer { color: var(--muted); font-size: 13px; padding: 24px 0 8px; }
+    @media (max-width: 1100px) {
+      .app { grid-template-columns: 1fr; }
+      aside { position: static; height: auto; }
+      nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .dashboard-grid, .project-chart-grid, .method-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      body { width: 100vw; }
+      .app { width: 100vw; max-width: 100vw; overflow-x: hidden; }
+      main { width: 100%; max-width: 100vw; padding: 14px; overflow-x: hidden; }
+      aside { padding: 16px 14px; }
+      nav { grid-template-columns: 1fr 1fr; }
+      .topbar { display: block; max-width: 100%; }
+      .topbar > div { min-width: 0; max-width: 100%; }
+      .topbar > div:first-child, h1, .subtitle { width: calc(100vw - 52px); max-width: calc(100vw - 52px); }
+      .subtitle { font-size: 15px; line-height: 1.7; white-space: normal; overflow-wrap: anywhere; word-break: break-all; }
+      .mobile-break { display: block; }
+      .toolbar { justify-content: flex-start; margin-top: 12px; }
+      button, .file-link { max-width: 100%; }
+      .panel, .project-panel, .chart-card, .dashboard-grid { min-width: 0; max-width: calc(100vw - 28px); }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .kpi { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .kpi strong { font-size: 30px; }
+      .kpi b { max-width: 100%; }
+      .chart { height: 320px; }
+      h1 { font-size: 26px; line-height: 1.18; overflow-wrap: anywhere; word-break: normal; }
+    }
+    @media print {
+      body { background: #fff; }
+      aside, .toolbar { display: none; }
+      .app { display: block; }
+      main { padding: 0; }
+      .panel, .project-panel, .kpi { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand">
+        <b>能耗数据驾驶舱</b>
+        <span>职能工程管理平台</span>
+      </div>
+      <nav>
+        <a href="#overview">平台总览</a>
+        <a href="#yoy">同比环比</a>
+        <a href="#projects">项目曲线</a>
+        <a href="#fees">彩虹苑费用</a>
+        <a href="#method">数据口径</a>
+      </nav>
+    </aside>
+    <main>
+      <div class="topbar" id="overview">
+        <div>
+          <h1>工程平台能耗使用情况驾驶舱</h1>
+          <div class="subtitle">面向领导汇报的项目能耗看板：突出 2026-04 平台能耗、<span class="mobile-break"></span>环比变化、可比项目同比，<span class="mobile-break"></span>以及每个项目按用电、用冷、用水分类的曲线趋势。</div>
+        </div>
+        <div class="toolbar">
+          <button onclick="window.print()">打印汇报版</button>
+          <a class="file-link" href="工程平台能耗分析底表_整理版.xlsx">打开底表</a>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+    <article class="kpi up">
+      <div>
+        <span>2026-04 用电合计</span>
+        <strong>650,186</strong>
+        <em>kWh</em>
+      </div>
+      <b>环比 +17.2%</b>
+    </article>
+    <article class="kpi up">
+      <div>
+        <span>2026-04 用冷合计</span>
+        <strong>468,200</strong>
+        <em>kWh</em>
+      </div>
+      <b>环比 +1415.2%</b>
+    </article>
+    <article class="kpi down">
+      <div>
+        <span>2026-04 用水合计</span>
+        <strong>6,509</strong>
+        <em>m³</em>
+      </div>
+      <b>环比 -15.9%</b>
+    </article></div>
+
+      <div class="dashboard-grid">
+        <section class="panel">
+          <div class="panel-head">
+            <div><h2>平台月度能耗曲线</h2><span>2025-12 至 2026-04，三类能源合计趋势</span></div>
+          </div>
+          <div id="platformTrend" class="chart"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-head">
+            <div><h2>关键解读</h2><span>用于汇报开场</span></div>
+          </div>
+          <div class="insights">
+            <div class="insight">2026-04 平台用电 650,186 kWh，较 2026-03 +17.2%。</div>
+            <div class="insight">用冷 468,200 kWh，主要由艺术中心和彩虹苑补充冷量拉升；这是 4 月进入制冷季后的重点关注项。</div>
+            <div class="insight">具备同比基础的项目为艺术中心、横琴彩虹苑；深合办公楼、超算中心当前先做月度环比追踪。</div>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel" id="yoy">
+        <div class="panel-head">
+          <div><h2>2026-04 项目分类对比</h2><span>左侧为本月用量，右侧为相对 2026-03 环比</span></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>项目</th><th>用电 kWh</th><th>用冷 kWh</th><th>用水 m³</th><th>用电环比</th><th>用冷环比</th><th>用水环比</th></tr></thead>
+            <tbody>
+  <tr>
+    <td>艺术中心</td>
+    <td>323,855</td>
+    <td>339,200</td>
+    <td>2,343</td>
+    <td>+38.4%</td>
+    <td>+997.7%</td>
+    <td>-15.1%</td>
+  </tr>
+
+  <tr>
+    <td>横琴彩虹苑</td>
+    <td>195,570</td>
+    <td>129,000</td>
+    <td>3,871</td>
+    <td>+2.1%</td>
+    <td>无可比</td>
+    <td>-11.8%</td>
+  </tr>
+
+  <tr>
+    <td>深合办公楼</td>
+    <td>34,521</td>
+    <td>0</td>
+    <td>165</td>
+    <td>+16.1%</td>
+    <td>无可比</td>
+    <td>+8.6%</td>
+  </tr>
+
+  <tr>
+    <td>超算中心</td>
+    <td>96,240</td>
+    <td>0</td>
+    <td>130</td>
+    <td>-3.4%</td>
+    <td>无可比</td>
+    <td>-70.4%</td>
+  </tr>
+</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div><h2>可比项目同比</h2><span>2026-04 对比 2025-04，只展示具备去年同期数据的项目</span></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>项目</th><th>用电 本年/去年</th><th>用电同比</th><th>用冷 本年/去年</th><th>用冷同比</th><th>用水 本年/去年</th><th>用水同比</th></tr></thead>
+            <tbody>
+  <tr>
+    <td>艺术中心</td>
+    <td>323,855 / 233,968</td>
+    <td class="up">+38.4%</td>
+    <td>339,200 / 250,100</td>
+    <td class="up">+35.6%</td>
+    <td>2,343 / 1,139</td>
+    <td class="up">+105.7%</td>
+  </tr>
+
+  <tr>
+    <td>横琴彩虹苑</td>
+    <td>195,570 / 142,440</td>
+    <td class="up">+37.3%</td>
+    <td>129,000 / 70,000</td>
+    <td class="up">+84.3%</td>
+    <td>3,871 / 2,967</td>
+    <td class="up">+30.5%</td>
+  </tr>
+</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="panel-head" style="margin:22px 0 12px">
+          <div><h2>项目分类曲线</h2><span>每个项目按用电、用冷、用水分别绘制；有历史数据的项目显示年度同比曲线</span></div>
+        </div>
+        
+  <section class="project-panel" id="project-0">
+    <div class="project-head">
+      <div>
+        <span>具备同比口径</span>
+        <h2>艺术中心</h2>
+      </div>
+      <div class="project-badges">
+        <b>用电 323,855 kWh</b>
+        <b>用冷 339,200 kWh</b>
+        <b>用水 2,343 m³</b>
+      </div>
+    </div>
+    <div class="project-chart-grid">
+      
+        <div class="chart-card">
+          <div class="chart-title">
+            <h3>用电曲线</h3>
+            <span>按年份同比</span>
+          </div>
+          <div class="mini-chart" id="project-0-electricity"></div>
+          <div class="chart-note">
+            环比 <strong class="up">+38.4%</strong>
+             · 同比 <strong class="up">+38.4%</strong>
+          </div>
+        </div>
+      
+        <div class="chart-card">
+          <div class="chart-title">
+            <h3>用冷曲线</h3>
+            <span>按年份同比</span>
+          </div>
+          <div class="mini-chart" id="project-0-cooling"></div>
+          <div class="chart-note">
+            环比 <strong class="up">+997.7%</strong>
+             · 同比 <strong class="up">+35.6%</strong>
+          </div>
+        </div>
+      
+        <div class="chart-card">
+          <div class="chart-title">
+            <h3>用水曲线</h3>
+            <span>按年份同比</span>
+          </div>
+          <div class="mini-chart" id="project-0-water"></div>
+          <div class="chart-note">
+            环比 <strong class="down">-15.1%</strong>
+             · 同比 <strong class="up">+105.7%</strong>
+          </div>
+        </div>
+      
+    </div>
+  </section>
+
+  <section class="project-panel" id="project-1">
+    <div class="project-head">
+      <div>
+        <span>具备同比口径</span>
+        <h2>横琴彩虹苑</h2>
+      </div>
+      <div class="project-badges">
+        <b>用电 195,570 kWh</b>
+        <b>用冷 129,000 kWh</b>
+        <b>用水 3,871 m³</b>
+      </div>
+    </div>
+    <div class="project-chart-grid">
+      
+        <div class="chart-card">
+          <div class="chart-title">
+            <h3>用电曲线</h3>
+            <span>按年份同比</span>
+          </div>
+          <div class="mini-chart" id="project-1-electricity"></div>
+          <div class="chart-note">
+            环比 <strong class="up">+2.1%</strong>
+             · 同比 <strong class="up">+37.3%</strong>
+          </div>
+        </div>
+      
+        <div class="chart-card">
+          <div class="chart-title">
+            <h3>用冷曲线</h3>
+            <span>按年份同比</span>
+          </div>
+          <div class="mini-chart" id="project-1-cooling"></div>
+          <div class="chart-note">
+            环比 <strong class="flat">无可比</strong>
+             · 同比 <strong class="up">+84.3%</strong>
+          </div>
+        </div>
+      
+        <div class="chart-card">
+          <div class="chart-title">
+            <h3>用水曲线</h3>
+            <span>按年份同比</span>
+          </div>
+          <div class="mini-chart" id="project-1-water"></div>
+          <div class="chart-note">
+            环比 <strong class="down">-11.8%</strong>
+             · 同比 <strong class="up">+30.5%</strong>
+          </div>
+        </div>
+      
+    </div>
+  </section>
+
+  <section class="project-panel" id="project-2">
+    <div class="project-head">
+      <div>
+        <span>当前为环比口径</span>
+        <h2>深合办公楼</h2>
+      </div>
+      <div class="project-badges">
+        <b>用电 34,521 kWh</b>
+        <b>用冷 0 kWh</b>
+        <b>用水 165 m³</b>
+      </div>
+    </div>
+    <div class="project-chart-grid">
+      
+        <div class="chart-card">
+          <div class="chart-title">
+            <h3>用电曲线</h3>
+            <span>按月份环比</span>
+          </div>
+          <div class="mini-chart" id="project-2-electricity"></div>
+          <div class="chart-note">
+            环比 <strong class="up">+16.1%</strong>
+            
+          </div>
+        </div>
+      
+        <div class="chart-card">
+          <div class="chart-title">
+            <h3>用冷曲线</h3>
+            <span>按月份环比</span>
+          </div>
+          <div class="mini-chart" id="project-2-cooling"></div>
+          <div class="chart-note">
+            环比 <strong class="flat">无可比</strong>
+            
+          </div>
+        </div>
+      
+        <div class="chart-card">
+          <div class="chart-title">
+            <h3>用水曲线</h3>
+            <span>按月份环比</span>
+          </div>
+          <div class="mini-chart" id="project-2-water"></div>
+          <div class="chart-note">
+            环比 <strong class="up">+8.6%</strong>
+            
+          </div>
+        </div>
+      
+    </div>
+  </section>
+
+  <section class="project-panel" id="project-3">
+    <div class="project-head">
+      <div>
+        <span>当前为环比口径</span>
+        <h2>超算中心</h2>
+      </div>
+      <div class="project-badges">
+        <b>用电 96,240 kWh</b>
+        <b>用冷 0 kWh</b>
+        <b>用水 130 m³</b>
+      </div>
+    </div>
+    <div class="project-chart-grid">
+      
+        <div class="chart-card">
+          <div class="chart-title">
+            <h3>用电曲线</h3>
+            <span>按月份环比</span>
+          </div>
+          <div class="mini-chart" id="project-3-electricity"></div>
+          <div class="chart-note">
+            环比 <strong class="down">-3.4%</strong>
+            
+          </div>
+        </div>
+      
+        <div class="chart-card">
+          <div class="chart-title">
+            <h3>用冷曲线</h3>
+            <span>按月份环比</span>
+          </div>
+          <div class="mini-chart" id="project-3-cooling"></div>
+          <div class="chart-note">
+            环比 <strong class="flat">无可比</strong>
+            
+          </div>
+        </div>
+      
+        <div class="chart-card">
+          <div class="chart-title">
+            <h3>用水曲线</h3>
+            <span>按月份环比</span>
+          </div>
+          <div class="mini-chart" id="project-3-water"></div>
+          <div class="chart-note">
+            环比 <strong class="down">-70.4%</strong>
+            
+          </div>
+        </div>
+      
+    </div>
+  </section>
+
+  <section class="project-panel" id="project-4">
+    <div class="project-head">
+      <div>
+        <span>当前为环比口径</span>
+        <h2>天沁园</h2>
+      </div>
+      <div class="project-badges">
+        <b>用电 0 kWh</b>
+        <b>用冷 0 kWh</b>
+        <b>用水 0 m³</b>
+      </div>
+    </div>
+    <div class="project-chart-grid">
+      
+        <div class="chart-card">
+          <div class="chart-title">
+            <h3>用电曲线</h3>
+            <span>按月份环比</span>
+          </div>
+          <div class="mini-chart" id="project-4-electricity"></div>
+          <div class="chart-note">
+            环比 <strong class="flat">无可比</strong>
+            
+          </div>
+        </div>
+      
+        <div class="chart-card">
+          <div class="chart-title">
+            <h3>用冷曲线</h3>
+            <span>按月份环比</span>
+          </div>
+          <div class="mini-chart" id="project-4-cooling"></div>
+          <div class="chart-note">
+            环比 <strong class="flat">无可比</strong>
+            
+          </div>
+        </div>
+      
+        <div class="chart-card">
+          <div class="chart-title">
+            <h3>用水曲线</h3>
+            <span>按月份环比</span>
+          </div>
+          <div class="mini-chart" id="project-4-water"></div>
+          <div class="chart-note">
+            环比 <strong class="flat">无可比</strong>
+            
+          </div>
+        </div>
+      
+    </div>
+  </section>
+
+      </section>
+
+      <section class="dashboard-grid" id="fees">
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>彩虹苑费用承担汇总</h2><span>来自“汇总表”，用于费用分摊追溯</span></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>月份</th><th>电费</th><th>冷量费</th><th>水费</th><th>合计费用</th></tr></thead>
+              <tbody>
+    <tr>
+      <td>2026-03</td>
+      <td>126,832.49</td>
+      <td>0.00</td>
+      <td>12,656.26</td>
+      <td>139,488.75</td>
+    </tr>
+  
+    <tr>
+      <td>2026-04</td>
+      <td>128,302.08</td>
+      <td>63,955.65</td>
+      <td>10,944.17</td>
+      <td>203,201.90</td>
+    </tr>
+  </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><h2>最新项目柱状对比</h2><span>2026-04 三类能耗</span></div></div>
+          <div id="latestBars" class="chart"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="method">
+        <div class="panel-head"><div><h2>数据口径与下一步</h2><span>保证领导汇报口径清楚</span></div></div>
+        <div class="method-grid">
+          <div class="method"><b>同比口径</b><span>艺术中心、横琴彩虹苑具备去年同期月度汇总，可做同比；其他项目暂不硬算同比。</span></div>
+          <div class="method"><b>环比口径</b><span>用 2026-03 与 2026-04 连续月份比较，适合观察近期运行变化。</span></div>
+          <div class="method"><b>彩虹苑补充</b><span>3/4 月只取“公示用”和“汇总表”，不纳入住户、商铺等明细消耗页。</span></div>
+          <div class="method"><b>后续建议</b><span>每月固定导入各项目公示/汇总口径，沉淀为平台能耗主数据。</span></div>
+        </div>
+      </section>
+      <footer>数据记录：日度 2,943 条，历史月度 114 条，彩虹苑公示/汇总 54 条。</footer>
+    </main>
+  </div>
+
+  <script>
+    const cockpit = {"latestMonth":"2026-04","previousMonth":"2026-03","platformTrend":[{"month":"2025-12","electricity":563572,"cooling":92300,"water":9630},{"month":"2026-01","electricity":557900,"cooling":29600,"water":9580},{"month":"2026-02","electricity":488863,"cooling":3800,"water":6396},{"month":"2026-03","electricity":554739,"cooling":30900,"water":7738},{"month":"2026-04","electricity":650186,"cooling":468200,"water":6509}],"latest":{"month":"2026-04","electricity":650186,"cooling":468200,"water":6509},"previous":{"month":"2026-03","electricity":554739,"cooling":30900,"water":7738},"latestProjects":[{"month":"2026-04","project":"艺术中心","electricity":323855,"cooling":339200,"water":2343},{"month":"2026-04","project":"横琴彩虹苑","electricity":195570,"cooling":129000,"water":3871},{"month":"2026-04","project":"深合办公楼","electricity":34521,"cooling":0,"water":165},{"month":"2026-04","project":"超算中心","electricity":96240,"cooling":0,"water":130}],"projectSeries":[{"project":"艺术中心","hasYoY":true,"availableMonths":["2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04"],"latest":{"month":"2026-04","project":"艺术中心","electricity":323855,"cooling":339200,"water":2343},"mom":{"electricity":{"current":323855,"base":233936,"change":0.38437435879898774},"cooling":{"current":339200,"base":30900,"change":9.977346278317151},"water":{"current":2343,"base":2759,"change":-0.15077926785067053}},"yoy":{"electricity":{"current":323855,"base":233968,"change":0.38418501675442795},"cooling":{"current":339200,"base":250100,"change":0.3562574970011995},"water":{"current":2343,"base":1139,"change":1.0570676031606672}},"byYear":{"electricity":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[198222,181672,229145,233968,259594,267352,289952,360365,375912,334573,263470,237518],"2026":[192728,207409,233936,323855,null,null,null,null,null,null,null,null]},"cooling":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[64870,96220,149400,250100,329100,504700,483400,703700,637200,212500,94300,92300],"2026":[29600,3800,30900,339200,null,null,null,null,null,null,null,null]},"water":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[1677,2149,2266,1139,1075,1075,843,953,1409,2076,1905,1863],"2026":[3026,1793,2759,2343,null,null,null,null,null,null,null,null]}},"trend":[{"month":"2025-01","project":"艺术中心","electricity":198222,"cooling":64870,"water":1677},{"month":"2025-02","project":"艺术中心","electricity":181672,"cooling":96220,"water":2149},{"month":"2025-03","project":"艺术中心","electricity":229145,"cooling":149400,"water":2266},{"month":"2025-04","project":"艺术中心","electricity":233968,"cooling":250100,"water":1139},{"month":"2025-05","project":"艺术中心","electricity":259594,"cooling":329100,"water":1075},{"month":"2025-06","project":"艺术中心","electricity":267352,"cooling":504700,"water":1075},{"month":"2025-07","project":"艺术中心","electricity":289952,"cooling":483400,"water":843},{"month":"2025-08","project":"艺术中心","electricity":360365,"cooling":703700,"water":953},{"month":"2025-09","project":"艺术中心","electricity":375912,"cooling":637200,"water":1409},{"month":"2025-10","project":"艺术中心","electricity":334573,"cooling":212500,"water":2076},{"month":"2025-11","project":"艺术中心","electricity":263470,"cooling":94300,"water":1905},{"month":"2025-12","project":"艺术中心","electricity":237518,"cooling":92300,"water":1863},{"month":"2026-01","project":"艺术中心","electricity":192728,"cooling":29600,"water":3026},{"month":"2026-02","project":"艺术中心","electricity":207409,"cooling":3800,"water":1793},{"month":"2026-03","project":"艺术中心","electricity":233936,"cooling":30900,"water":2759},{"month":"2026-04","project":"艺术中心","electricity":323855,"cooling":339200,"water":2343}]},{"project":"横琴彩虹苑","hasYoY":true,"availableMonths":["2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04"],"latest":{"month":"2026-04","project":"横琴彩虹苑","electricity":195570,"cooling":129000,"water":3871},"mom":{"electricity":{"current":195570,"base":191460,"change":0.02146662488248198},"cooling":null,"water":{"current":3871,"base":4388,"change":-0.11782133090246126}},"yoy":{"electricity":{"current":195570,"base":142440,"change":0.37299915754001683},"cooling":{"current":129000,"base":70000,"change":0.8428571428571429},"water":{"current":3871,"base":2967,"change":0.3046848668688911}},"byYear":{"electricity":{"2024":[39030,52181,72792,114672,121332,145371,169620,161553,157686,145131,129793,128370],"2025":[130737,124140,139080,142440,187305,199467,221466,227862,250188,228063,208215,200904],"2026":[241983,174678,191460,195570,null,null,null,null,null,null,null,null]},"cooling":{"2024":[0,0,0,143430,148120,251640,339270,336900,292980,198840,76420,0],"2025":[0,0,0,70000,253990,356220,433590,380560,383260,278840,59110,0],"2026":[0,0,0,129000,null,null,null,null,null,null,null,null]},"water":{"2024":[424,488,1223,1536,1796,1919,2629,2502,2612,2721,3052,2835],"2025":[2989,2693,3086,2967,2914,3126,3702,3769,3691,3469.8,4086.2,4457],"2026":[4581,2910,4388,3871,null,null,null,null,null,null,null,null]}},"trend":[{"month":"2024-01","project":"横琴彩虹苑","electricity":39030,"cooling":0,"water":424},{"month":"2024-02","project":"横琴彩虹苑","electricity":52181,"cooling":0,"water":488},{"month":"2024-03","project":"横琴彩虹苑","electricity":72792,"cooling":0,"water":1223},{"month":"2024-04","project":"横琴彩虹苑","electricity":114672,"cooling":143430,"water":1536},{"month":"2024-05","project":"横琴彩虹苑","electricity":121332,"cooling":148120,"water":1796},{"month":"2024-06","project":"横琴彩虹苑","electricity":145371,"cooling":251640,"water":1919},{"month":"2024-07","project":"横琴彩虹苑","electricity":169620,"cooling":339270,"water":2629},{"month":"2024-08","project":"横琴彩虹苑","electricity":161553,"cooling":336900,"water":2502},{"month":"2024-09","project":"横琴彩虹苑","electricity":157686,"cooling":292980,"water":2612},{"month":"2024-10","project":"横琴彩虹苑","electricity":145131,"cooling":198840,"water":2721},{"month":"2024-11","project":"横琴彩虹苑","electricity":129793,"cooling":76420,"water":3052},{"month":"2024-12","project":"横琴彩虹苑","electricity":128370,"cooling":0,"water":2835},{"month":"2025-01","project":"横琴彩虹苑","electricity":130737,"cooling":0,"water":2989},{"month":"2025-02","project":"横琴彩虹苑","electricity":124140,"cooling":0,"water":2693},{"month":"2025-03","project":"横琴彩虹苑","electricity":139080,"cooling":0,"water":3086},{"month":"2025-04","project":"横琴彩虹苑","electricity":142440,"cooling":70000,"water":2967},{"month":"2025-05","project":"横琴彩虹苑","electricity":187305,"cooling":253990,"water":2914},{"month":"2025-06","project":"横琴彩虹苑","electricity":199467,"cooling":356220,"water":3126},{"month":"2025-07","project":"横琴彩虹苑","electricity":221466,"cooling":433590,"water":3702},{"month":"2025-08","project":"横琴彩虹苑","electricity":227862,"cooling":380560,"water":3769},{"month":"2025-09","project":"横琴彩虹苑","electricity":250188,"cooling":383260,"water":3691},{"month":"2025-10","project":"横琴彩虹苑","electricity":228063,"cooling":278840,"water":3469.8},{"month":"2025-11","project":"横琴彩虹苑","electricity":208215,"cooling":59110,"water":4086.2},{"month":"2025-12","project":"横琴彩虹苑","electricity":200904,"cooling":0,"water":4457},{"month":"2026-01","project":"横琴彩虹苑","electricity":241983,"cooling":0,"water":4581},{"month":"2026-02","project":"横琴彩虹苑","electricity":174678,"cooling":0,"water":2910},{"month":"2026-03","project":"横琴彩虹苑","electricity":191460,"cooling":0,"water":4388},{"month":"2026-04","project":"横琴彩虹苑","electricity":195570,"cooling":129000,"water":3871}]},{"project":"深合办公楼","hasYoY":false,"availableMonths":["2025-12","2026-01","2026-02","2026-03","2026-04"],"latest":{"month":"2026-04","project":"深合办公楼","electricity":34521,"cooling":0,"water":165},"mom":{"electricity":{"current":34521,"base":29743,"change":0.160642840332179},"cooling":null,"water":{"current":165,"base":152,"change":0.08552631578947369}},"yoy":{"electricity":null,"cooling":null,"water":null},"byYear":{"electricity":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[null,null,null,null,null,null,null,null,null,null,null,25550],"2026":[26469,21816,29743,34521,null,null,null,null,null,null,null,null]},"cooling":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[null,null,null,null,null,null,null,null,null,null,null,null],"2026":[null,null,null,null,null,null,null,null,null,null,null,null]},"water":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[null,null,null,null,null,null,null,null,null,null,null,167],"2026":[156,112,152,165,null,null,null,null,null,null,null,null]}},"trend":[{"month":"2025-12","project":"深合办公楼","electricity":25550,"cooling":0,"water":167},{"month":"2026-01","project":"深合办公楼","electricity":26469,"cooling":0,"water":156},{"month":"2026-02","project":"深合办公楼","electricity":21816,"cooling":0,"water":112},{"month":"2026-03","project":"深合办公楼","electricity":29743,"cooling":0,"water":152},{"month":"2026-04","project":"深合办公楼","electricity":34521,"cooling":0,"water":165}]},{"project":"超算中心","hasYoY":false,"availableMonths":["2025-12","2026-01","2026-02","2026-03","2026-04"],"latest":{"month":"2026-04","project":"超算中心","electricity":96240,"cooling":0,"water":130},"mom":{"electricity":{"current":96240,"base":99600,"change":-0.033734939759036145},"cooling":null,"water":{"current":130,"base":439,"change":-0.7038724373576309}},"yoy":{"electricity":null,"cooling":null,"water":null},"byYear":{"electricity":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[null,null,null,null,null,null,null,null,null,null,null,99600],"2026":[96720,84960,99600,96240,null,null,null,null,null,null,null,null]},"cooling":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[null,null,null,null,null,null,null,null,null,null,null,0],"2026":[0,0,0,0,null,null,null,null,null,null,null,null]},"water":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[null,null,null,null,null,null,null,null,null,null,null,842],"2026":[436,319,439,130,null,null,null,null,null,null,null,null]}},"trend":[{"month":"2025-12","project":"超算中心","electricity":99600,"cooling":0,"water":842},{"month":"2026-01","project":"超算中心","electricity":96720,"cooling":0,"water":436},{"month":"2026-02","project":"超算中心","electricity":84960,"cooling":0,"water":319},{"month":"2026-03","project":"超算中心","electricity":99600,"cooling":0,"water":439},{"month":"2026-04","project":"超算中心","electricity":96240,"cooling":0,"water":130}]},{"project":"天沁园","hasYoY":false,"availableMonths":["2025-12","2026-01","2026-02"],"latest":{"month":"2026-04","project":"天沁园","electricity":0,"cooling":0,"water":0},"mom":{"electricity":null,"cooling":null,"water":null},"yoy":{"electricity":null,"cooling":null,"water":null},"byYear":{"electricity":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[null,null,null,null,null,null,null,null,null,null,null,null],"2026":[null,null,null,null,null,null,null,null,null,null,null,null]},"cooling":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[null,null,null,null,null,null,null,null,null,null,null,null],"2026":[null,null,null,null,null,null,null,null,null,null,null,null]},"water":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[null,null,null,null,null,null,null,null,null,null,null,2301],"2026":[1381,1262,null,null,null,null,null,null,null,null,null,null]}},"trend":[{"month":"2025-12","project":"天沁园","electricity":0,"cooling":0,"water":2301},{"month":"2026-01","project":"天沁园","electricity":0,"cooling":0,"water":1381},{"month":"2026-02","project":"天沁园","electricity":0,"cooling":0,"water":1262}]}],"comparableYoY":[{"project":"艺术中心","electricity":{"current":323855,"base":233968,"change":0.38418501675442795},"cooling":{"current":339200,"base":250100,"change":0.3562574970011995},"water":{"current":2343,"base":1139,"change":1.0570676031606672}},{"project":"横琴彩虹苑","electricity":{"current":195570,"base":142440,"change":0.37299915754001683},"cooling":{"current":129000,"base":70000,"change":0.8428571428571429},"water":{"current":3871,"base":2967,"change":0.3046848668688911}}],"feeSummary":{"2026-03":{"electricityFee":126832.49,"waterFee":12656.26,"coolingFee":0,"totalFee":139488.75},"2026-04":{"electricityFee":128302.08,"waterFee":10944.17,"coolingFee":63955.65,"totalFee":203201.9}},"meta":{"dailyRecords":2943,"historyRecords":114,"publicRecords":26,"feeRecords":28}};
+    const energyTypes = [{"key":"electricity","label":"用电","type":"用电","unit":"kWh","color":"#146C94"},{"key":"cooling","label":"用冷","type":"用冷","unit":"kWh","color":"#D07A18"},{"key":"water","label":"用水","type":"用水","unit":"m³","color":"#2A7D5F"}];
+    const yearColors = {"2024":"#7C8AA0","2025":"#146C94","2026":"#D07A18"};
+    const fmt = (v) => Number(v || 0).toLocaleString("zh-CN", { maximumFractionDigits: 0 });
+
+    function svgLineChart(el, rows, series, options = {}) {
+      const width = el.clientWidth || 720;
+      const height = el.clientHeight || 320;
+      const pad = { l: 66, r: 20, t: 20, b: 42 };
+      const values = rows.flatMap((r) => series.map((s) => r[s.key]).filter((v) => v != null));
+      const max = Math.max(...values, 1);
+      const min = Math.min(0, ...values);
+      const span = max - min || 1;
+      const x = (i) => pad.l + (rows.length <= 1 ? 0 : i * (width - pad.l - pad.r) / (rows.length - 1));
+      const y = (v) => pad.t + (height - pad.t - pad.b) * (1 - (v - min) / span);
+      const grid = [0, .25, .5, .75, 1].map((t) => {
+        const gy = pad.t + (height - pad.t - pad.b) * t;
+        const value = max - span * t;
+        return '<line x1="' + pad.l + '" y1="' + gy + '" x2="' + (width - pad.r) + '" y2="' + gy + '" stroke="#d8e2ea"/><text x="8" y="' + (gy + 4) + '" font-size="11" fill="#66788c">' + fmt(value) + '</text>';
+      }).join("");
+      const paths = series.map((s) => {
+        const points = rows.map((r, i) => ({ x: x(i), y: r[s.key] == null ? null : y(r[s.key]), value: r[s.key], label: r.label || r.month })).filter((p) => p.y != null);
+        if (!points.length) return "";
+        const d = points.map((p, i) => (i ? "L" : "M") + p.x + "," + p.y).join(" ");
+        const dots = points.map((p) => '<circle cx="' + p.x + '" cy="' + p.y + '" r="3" fill="' + s.color + '"><title>' + s.label + " " + p.label + ": " + fmt(p.value) + '</title></circle>').join("");
+        return '<path d="' + d + '" fill="none" stroke="' + s.color + '" stroke-width="3"/>' + dots;
+      }).join("");
+      const labels = rows.map((r, i) => '<text x="' + x(i) + '" y="' + (height - 14) + '" text-anchor="middle" font-size="11" fill="#66788c">' + (r.label || r.month) + '</text>').join("");
+      const legend = series.map((s, i) => '<g transform="translate(' + (pad.l + i * 94) + ',8)"><rect width="10" height="10" rx="2" fill="' + s.color + '"/><text x="16" y="10" font-size="11" fill="#66788c">' + s.label + '</text></g>').join("");
+      el.innerHTML = '<svg viewBox="0 0 ' + width + ' ' + height + '">' + legend + grid + paths + labels + '</svg>';
+    }
+
+    function svgGroupedBars(el, rows, keys) {
+      const width = el.clientWidth || 520;
+      const height = el.clientHeight || 320;
+      const pad = { l: 66, r: 16, t: 20, b: 66 };
+      const max = Math.max(...rows.flatMap((r) => keys.map((k) => r[k.key])), 1);
+      const groupW = (width - pad.l - pad.r) / rows.length;
+      const barW = Math.max(8, Math.min(24, groupW / (keys.length + 1)));
+      const y = (v) => pad.t + (height - pad.t - pad.b) * (1 - v / max);
+      const grid = [0, .5, 1].map((t) => {
+        const gy = pad.t + (height - pad.t - pad.b) * t;
+        return '<line x1="' + pad.l + '" y1="' + gy + '" x2="' + (width - pad.r) + '" y2="' + gy + '" stroke="#d8e2ea"/>';
+      }).join("");
+      const bars = rows.map((r, i) => {
+        const start = pad.l + i * groupW + groupW / 2 - (keys.length * barW) / 2;
+        const rects = keys.map((k, j) => {
+          const h = height - pad.b - y(r[k.key]);
+          return '<rect x="' + (start + j * barW) + '" y="' + y(r[k.key]) + '" width="' + (barW - 3) + '" height="' + Math.max(0, h) + '" rx="3" fill="' + k.color + '"><title>' + r.project + " " + k.label + ": " + fmt(r[k.key]) + '</title></rect>';
+        }).join("");
+        return rects + '<text x="' + (pad.l + i * groupW + groupW / 2) + '" y="' + (height - 28) + '" text-anchor="middle" font-size="11" fill="#66788c">' + r.project + '</text>';
+      }).join("");
+      el.innerHTML = '<svg viewBox="0 0 ' + width + ' ' + height + '">' + grid + bars + '</svg>';
+    }
+
+    function rowsByYear(seriesByYear, years) {
+      return Array.from({ length: 12 }, (_, idx) => {
+        const row = { label: String(idx + 1) + "月" };
+        for (const year of years) row[String(year)] = seriesByYear[year][idx];
+        return row;
+      });
+    }
+
+    function render() {
+      svgLineChart(document.getElementById("platformTrend"), cockpit.platformTrend, energyTypes.map((t) => ({ key: t.key, label: t.label, color: t.color })));
+      svgGroupedBars(document.getElementById("latestBars"), cockpit.latestProjects, energyTypes.map((t) => ({ key: t.key, label: t.label, color: t.color })));
+
+      cockpit.projectSeries.forEach((project, projectIndex) => {
+        energyTypes.forEach((type) => {
+          const el = document.getElementById("project-" + projectIndex + "-" + type.key);
+          if (!el) return;
+          if (project.hasYoY) {
+            const years = [2024, 2025, 2026].filter((year) => project.byYear[type.key][year].some((v) => v != null));
+            svgLineChart(el, rowsByYear(project.byYear[type.key], years), years.map((year) => ({ key: String(year), label: String(year), color: yearColors[year] })));
+          } else {
+            svgLineChart(el, project.trend, [{ key: type.key, label: type.label, color: type.color }]);
+          }
+        });
+      });
+    }
+    window.addEventListener("resize", render);
+    render();
+  </script>
+</body>
+</html>
