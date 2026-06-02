@@ -425,15 +425,24 @@
       .status-strip, .workspace-grid, .workflow-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 720px) {
-      body { width: 100vw; }
-      .app { width: 100vw; max-width: 100vw; overflow-x: hidden; }
-      main { width: 100%; max-width: 100vw; padding: 14px; overflow-x: hidden; }
+      html, body { max-width: 100%; overflow-x: hidden; }
+      body { width: 100%; }
+      .app { width: 100%; max-width: 100%; overflow-x: hidden; }
+      main { width: 100%; max-width: 100%; padding: 14px; overflow-x: hidden; }
       nav { grid-template-columns: 1fr 1fr; }
       .topbar { padding: 14px; }
       .topbar { display: block; max-width: 100%; }
-      .topbar > div:first-child, h1, .subtitle { width: calc(100vw - 52px); max-width: calc(100vw - 52px); }
+      .topbar > div:first-child, h1, .subtitle { width: auto; max-width: 100%; }
+      .toolbar { justify-content: flex-start; }
       .status-strip, .workspace-grid, .workflow-grid { grid-template-columns: 1fr; }
+      .status-item {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        width: 100%;
+      }
       .status-item, .quality-row { align-items: flex-start; }
+      .status-item b, .status-item span, .status-item em { overflow-wrap: anywhere; }
+      .status-pill, .tag-ok, .tag-warn { white-space: nowrap; }
       .module-title { display: block; }
       h1 { font-size: 24px; }
     }
@@ -469,7 +478,7 @@
         <div>
           <div class="eyebrow">平台级能耗主数据工作台</div>
           <h1>工程平台能耗管理驾驶舱</h1>
-          <div class="subtitle">用于每月能耗录入、校验、归档和汇报输出；当前数据周期为 2026-04，系统保留平台总览、项目环比、可比项目同比和分类曲线，作为后续月度常规工作的统一底表入口。</div>
+          <div class="subtitle">用于每月能耗录入、校验、归档和汇报输出；当前数据周期为 2026-05，系统保留平台总览、项目环比、可比项目同比和分类曲线，作为后续月度常规工作的统一底表入口。</div>
         </div>
         <div class="toolbar">
           <button onclick="window.print()">导出汇报版</button>
@@ -480,18 +489,18 @@
 
       <div class="status-strip">
         <div class="status-item">
-          <div><span>当前归档月份</span><b>2026-04</b><em>上期对比：2026-03</em></div>
+          <div><span>当前归档月份</span><b>2026-05</b><em>上期对比：2026-04</em></div>
           <strong class="status-pill">已生成</strong>
         </div>
         <div class="status-item">
-          <div><span>下月录入批次</span><b>2026-05</b><em>按同一底表追加</em></div>
+          <div><span>下月录入批次</span><b>2026-06</b><em>按同一底表追加</em></div>
           <strong class="status-pill">待录入</strong>
         </div>
         <div class="status-item">
           <div><span>项目范围</span><b>5 个</b><em>平台项目统一口径</em></div>
         </div>
         <div class="status-item">
-          <div><span>数据记录</span><b>3,111 条</b><em>日度/历史/补充表</em></div>
+          <div><span>数据记录</span><b>3,861 条</b><em>日度/历史/补充表</em></div>
         </div>
       </div>
 
@@ -514,7 +523,7 @@
           <div class="quality-list">
             <div class="quality-row"><div><b>底表结构</b><span>已整理为平台看板、日度底表、月度汇总、历史月度和录入模板。</span></div><em class="tag-ok">可复用</em></div>
             <div class="quality-row"><div><b>同比基础</b><span>艺术中心、横琴彩虹苑具备去年同期数据；其他项目暂按环比跟踪。</span></div><em class="tag-warn">分层展示</em></div>
-            <div class="quality-row"><div><b>彩虹苑补充</b><span>3 月、4 月仅纳入“公示用”和“汇总表”，避免明细页重复消耗。</span></div><em class="tag-ok">已锁定</em></div>
+            <div class="quality-row"><div><b>补充口径</b><span>彩虹苑 3/4 月采用“公示用”和“汇总表”；5 月采用统一能耗底稿，按月度总计校验入库。</span></div><em class="tag-ok">已校验</em></div>
           </div>
         </div>
       </section>
@@ -524,34 +533,34 @@
       <div class="kpi-marker" style="background:#146C94"></div>
       <div>
         <span>本期用电</span>
-        <strong>650,186</strong>
-        <em>kWh</em>
+        <strong>982,384</strong>
+        <em>kWh · 超算中心最高</em>
       </div>
-      <b>较上月 +17.2%</b>
+      <b>较上月 +51.1%</b>
     </article>
     <article class="kpi up">
       <div class="kpi-marker" style="background:#D07A18"></div>
       <div>
         <span>本期用冷</span>
-        <strong>468,200</strong>
-        <em>kWh</em>
+        <strong>550,572</strong>
+        <em>kWh · 艺术中心最高</em>
       </div>
-      <b>较上月 +1415.2%</b>
+      <b>较上月 +17.6%</b>
     </article>
-    <article class="kpi down">
+    <article class="kpi up">
       <div class="kpi-marker" style="background:#2A7D5F"></div>
       <div>
         <span>本期用水</span>
-        <strong>6,509</strong>
-        <em>m³</em>
+        <strong>7,074</strong>
+        <em>m³ · 横琴彩虹苑最高</em>
       </div>
-      <b>较上月 -15.9%</b>
+      <b>较上月 +8.7%</b>
     </article></div>
 
       <div class="dashboard-grid">
         <section class="panel">
           <div class="panel-head">
-            <div><h2>平台月度能耗曲线</h2><span>2025-12 至 2026-04，三类能源合计趋势</span></div>
+            <div><h2>平台月度能耗曲线</h2><span>2025-12 至 2026-05，三类能源合计趋势</span></div>
           </div>
           <div id="platformTrend" class="chart"></div>
         </section>
@@ -560,16 +569,17 @@
             <div><h2>关键解读</h2><span>用于汇报开场</span></div>
           </div>
           <div class="insights">
-            <div class="insight">2026-04 平台用电 650,186 kWh，较 2026-03 +17.2%。</div>
-            <div class="insight">用冷 468,200 kWh，主要由艺术中心和彩虹苑补充冷量拉升；这是 4 月进入制冷季后的重点关注项。</div>
-            <div class="insight">具备同比基础的项目为艺术中心、横琴彩虹苑；深合办公楼、超算中心当前先做月度环比追踪。</div>
+            <div class="insight">2026-05 平台用电 982,384 kWh，较 2026-04 +51.1%；本月用电最高项目为 超算中心。</div>
+            <div class="insight">平台用冷 550,572 kWh，较 2026-04 +17.6%；本月用冷最高项目为 艺术中心。</div>
+            <div class="insight">平台用水 7,074 m³，较 2026-04 +8.7%；本月用水最高项目为 横琴彩虹苑。</div>
+            <div class="insight">具备同比基础的项目为艺术中心、横琴彩虹苑；其他项目作为月度主数据先做环比追踪，待历史沉淀后纳入同比。</div>
           </div>
         </section>
       </div>
 
       <section class="panel" id="yoy">
         <div class="panel-head">
-          <div><h2>2026-04 项目分类对比</h2><span>左侧为本月用量，右侧为相对 2026-03 环比</span></div>
+          <div><h2>2026-05 项目分类对比</h2><span>左侧为本月用量，右侧为相对 2026-04 环比</span></div>
         </div>
         <div class="table-wrap">
           <table>
@@ -577,42 +587,52 @@
             <tbody>
   <tr>
     <td>艺术中心</td>
-    <td>323,855</td>
-    <td>339,200</td>
-    <td>2,343</td>
-    <td>+38.4%</td>
-    <td>+997.7%</td>
-    <td>-15.1%</td>
+    <td>318,593</td>
+    <td>356,600</td>
+    <td>2,131</td>
+    <td>-1.6%</td>
+    <td>+5.1%</td>
+    <td>-9.0%</td>
   </tr>
 
   <tr>
     <td>横琴彩虹苑</td>
-    <td>195,570</td>
-    <td>129,000</td>
-    <td>3,871</td>
-    <td>+2.1%</td>
-    <td>无可比</td>
-    <td>-11.8%</td>
+    <td>271,281</td>
+    <td>193,570</td>
+    <td>3,939</td>
+    <td>+38.7%</td>
+    <td>+50.1%</td>
+    <td>+1.8%</td>
   </tr>
 
   <tr>
     <td>深合办公楼</td>
-    <td>34,521</td>
+    <td>38,750</td>
     <td>0</td>
-    <td>165</td>
-    <td>+16.1%</td>
+    <td>149</td>
+    <td>+12.3%</td>
     <td>无可比</td>
-    <td>+8.6%</td>
+    <td>-9.7%</td>
   </tr>
 
   <tr>
     <td>超算中心</td>
-    <td>96,240</td>
-    <td>0</td>
-    <td>130</td>
-    <td>-3.4%</td>
+    <td>353,760</td>
+    <td>402</td>
+    <td>73</td>
+    <td>+267.6%</td>
     <td>无可比</td>
-    <td>-70.4%</td>
+    <td>-43.8%</td>
+  </tr>
+
+  <tr>
+    <td>天沁园</td>
+    <td>0</td>
+    <td>0</td>
+    <td>782</td>
+    <td>无可比</td>
+    <td>无可比</td>
+    <td>无可比</td>
   </tr>
 </tbody>
           </table>
@@ -621,7 +641,7 @@
 
       <section class="panel">
         <div class="panel-head">
-          <div><h2>可比项目同比</h2><span>2026-04 对比 2025-04，只展示具备去年同期数据的项目</span></div>
+          <div><h2>可比项目同比</h2><span>2026-05 对比 2025-05，只展示具备去年同期数据的项目</span></div>
         </div>
         <div class="table-wrap">
           <table>
@@ -629,22 +649,22 @@
             <tbody>
   <tr>
     <td>艺术中心</td>
-    <td>323,855 / 233,968</td>
-    <td class="up">+38.4%</td>
-    <td>339,200 / 250,100</td>
-    <td class="up">+35.6%</td>
-    <td>2,343 / 1,139</td>
-    <td class="up">+105.7%</td>
+    <td>318,593 / 259,594</td>
+    <td class="up">+22.7%</td>
+    <td>356,600 / 329,100</td>
+    <td class="up">+8.4%</td>
+    <td>2,131 / 1,075</td>
+    <td class="up">+98.2%</td>
   </tr>
 
   <tr>
     <td>横琴彩虹苑</td>
-    <td>195,570 / 142,440</td>
-    <td class="up">+37.3%</td>
-    <td>129,000 / 70,000</td>
-    <td class="up">+84.3%</td>
-    <td>3,871 / 2,967</td>
-    <td class="up">+30.5%</td>
+    <td>271,281 / 187,305</td>
+    <td class="up">+44.8%</td>
+    <td>193,570 / 253,990</td>
+    <td class="down">-23.8%</td>
+    <td>3,939 / 2,914</td>
+    <td class="up">+35.2%</td>
   </tr>
 </tbody>
           </table>
@@ -663,9 +683,9 @@
         <h2>艺术中心</h2>
       </div>
       <div class="project-badges">
-        <b>用电 323,855 kWh</b>
-        <b>用冷 339,200 kWh</b>
-        <b>用水 2,343 m³</b>
+        <b>用电 318,593 kWh</b>
+        <b>用冷 356,600 kWh</b>
+        <b>用水 2,131 m³</b>
       </div>
     </div>
     <div class="project-chart-grid">
@@ -677,8 +697,8 @@
           </div>
           <div class="mini-chart" id="project-0-electricity"></div>
           <div class="chart-note">
-            环比 <strong class="up">+38.4%</strong>
-             · 同比 <strong class="up">+38.4%</strong>
+            环比 <strong class="down">-1.6%</strong>
+             · 同比 <strong class="up">+22.7%</strong>
           </div>
         </div>
       
@@ -689,8 +709,8 @@
           </div>
           <div class="mini-chart" id="project-0-cooling"></div>
           <div class="chart-note">
-            环比 <strong class="up">+997.7%</strong>
-             · 同比 <strong class="up">+35.6%</strong>
+            环比 <strong class="up">+5.1%</strong>
+             · 同比 <strong class="up">+8.4%</strong>
           </div>
         </div>
       
@@ -701,8 +721,8 @@
           </div>
           <div class="mini-chart" id="project-0-water"></div>
           <div class="chart-note">
-            环比 <strong class="down">-15.1%</strong>
-             · 同比 <strong class="up">+105.7%</strong>
+            环比 <strong class="down">-9.0%</strong>
+             · 同比 <strong class="up">+98.2%</strong>
           </div>
         </div>
       
@@ -716,9 +736,9 @@
         <h2>横琴彩虹苑</h2>
       </div>
       <div class="project-badges">
-        <b>用电 195,570 kWh</b>
-        <b>用冷 129,000 kWh</b>
-        <b>用水 3,871 m³</b>
+        <b>用电 271,281 kWh</b>
+        <b>用冷 193,570 kWh</b>
+        <b>用水 3,939 m³</b>
       </div>
     </div>
     <div class="project-chart-grid">
@@ -730,8 +750,8 @@
           </div>
           <div class="mini-chart" id="project-1-electricity"></div>
           <div class="chart-note">
-            环比 <strong class="up">+2.1%</strong>
-             · 同比 <strong class="up">+37.3%</strong>
+            环比 <strong class="up">+38.7%</strong>
+             · 同比 <strong class="up">+44.8%</strong>
           </div>
         </div>
       
@@ -742,8 +762,8 @@
           </div>
           <div class="mini-chart" id="project-1-cooling"></div>
           <div class="chart-note">
-            环比 <strong class="flat">无可比</strong>
-             · 同比 <strong class="up">+84.3%</strong>
+            环比 <strong class="up">+50.1%</strong>
+             · 同比 <strong class="down">-23.8%</strong>
           </div>
         </div>
       
@@ -754,8 +774,8 @@
           </div>
           <div class="mini-chart" id="project-1-water"></div>
           <div class="chart-note">
-            环比 <strong class="down">-11.8%</strong>
-             · 同比 <strong class="up">+30.5%</strong>
+            环比 <strong class="up">+1.8%</strong>
+             · 同比 <strong class="up">+35.2%</strong>
           </div>
         </div>
       
@@ -769,9 +789,9 @@
         <h2>深合办公楼</h2>
       </div>
       <div class="project-badges">
-        <b>用电 34,521 kWh</b>
+        <b>用电 38,750 kWh</b>
         <b>用冷 0 kWh</b>
-        <b>用水 165 m³</b>
+        <b>用水 149 m³</b>
       </div>
     </div>
     <div class="project-chart-grid">
@@ -783,7 +803,7 @@
           </div>
           <div class="mini-chart" id="project-2-electricity"></div>
           <div class="chart-note">
-            环比 <strong class="up">+16.1%</strong>
+            环比 <strong class="up">+12.3%</strong>
             
           </div>
         </div>
@@ -807,7 +827,7 @@
           </div>
           <div class="mini-chart" id="project-2-water"></div>
           <div class="chart-note">
-            环比 <strong class="up">+8.6%</strong>
+            环比 <strong class="down">-9.7%</strong>
             
           </div>
         </div>
@@ -822,9 +842,9 @@
         <h2>超算中心</h2>
       </div>
       <div class="project-badges">
-        <b>用电 96,240 kWh</b>
-        <b>用冷 0 kWh</b>
-        <b>用水 130 m³</b>
+        <b>用电 353,760 kWh</b>
+        <b>用冷 402 kWh</b>
+        <b>用水 73 m³</b>
       </div>
     </div>
     <div class="project-chart-grid">
@@ -836,7 +856,7 @@
           </div>
           <div class="mini-chart" id="project-3-electricity"></div>
           <div class="chart-note">
-            环比 <strong class="down">-3.4%</strong>
+            环比 <strong class="up">+267.6%</strong>
             
           </div>
         </div>
@@ -860,7 +880,7 @@
           </div>
           <div class="mini-chart" id="project-3-water"></div>
           <div class="chart-note">
-            环比 <strong class="down">-70.4%</strong>
+            环比 <strong class="down">-43.8%</strong>
             
           </div>
         </div>
@@ -877,7 +897,7 @@
       <div class="project-badges">
         <b>用电 0 kWh</b>
         <b>用冷 0 kWh</b>
-        <b>用水 0 m³</b>
+        <b>用水 782 m³</b>
       </div>
     </div>
     <div class="project-chart-grid">
@@ -952,7 +972,7 @@
           </div>
         </div>
         <div class="panel">
-          <div class="panel-head"><div><h2>最新项目柱状对比</h2><span>2026-04 三类能耗</span></div></div>
+          <div class="panel-head"><div><h2>最新项目柱状对比</h2><span>2026-05 三类能耗</span></div></div>
           <div id="latestBars" class="chart"></div>
         </div>
       </section>
@@ -961,17 +981,17 @@
         <div class="panel-head"><div><h2>数据口径与月度机制</h2><span>保证后续每月录入、分析和汇报的口径一致</span></div></div>
         <div class="method-grid">
           <div class="method"><b>同比口径</b><span>艺术中心、横琴彩虹苑具备去年同期月度汇总，可做同比；其他项目暂不硬算同比。</span></div>
-          <div class="method"><b>环比口径</b><span>用 2026-03 与 2026-04 连续月份比较，适合观察近期运行变化。</span></div>
-          <div class="method"><b>彩虹苑补充</b><span>3/4 月只取“公示用”和“汇总表”，不纳入住户、商铺等明细消耗页。</span></div>
-          <div class="method"><b>月度归档</b><span>从 2026-05 起，每月固定导入各项目公示/汇总口径，沉淀为平台能耗主数据。</span></div>
+          <div class="method"><b>环比口径</b><span>用 2026-04 与 2026-05 连续月份比较，适合观察近期运行变化。</span></div>
+          <div class="method"><b>补充口径</b><span>3/4 月彩虹苑只取“公示用”和“汇总表”；5 月起按统一能耗底稿的日度记录和月度总计入库。</span></div>
+          <div class="method"><b>月度归档</b><span>从 2026-06 起，每月固定导入各项目公示/汇总口径，沉淀为平台能耗主数据。</span></div>
         </div>
       </section>
-      <footer>数据记录：日度 2,943 条，历史月度 114 条，彩虹苑公示/汇总 54 条。</footer>
+      <footer>数据记录：日度 3,676 条，历史月度 131 条，彩虹苑公示/汇总 54 条。</footer>
     </main>
   </div>
 
   <script>
-    const cockpit = {"latestMonth":"2026-04","previousMonth":"2026-03","nextMonth":"2026-05","platformTrend":[{"month":"2025-12","electricity":563572,"cooling":92300,"water":9630},{"month":"2026-01","electricity":557900,"cooling":29600,"water":9580},{"month":"2026-02","electricity":488863,"cooling":3800,"water":6396},{"month":"2026-03","electricity":554739,"cooling":30900,"water":7738},{"month":"2026-04","electricity":650186,"cooling":468200,"water":6509}],"latest":{"month":"2026-04","electricity":650186,"cooling":468200,"water":6509},"previous":{"month":"2026-03","electricity":554739,"cooling":30900,"water":7738},"latestProjects":[{"month":"2026-04","project":"艺术中心","electricity":323855,"cooling":339200,"water":2343},{"month":"2026-04","project":"横琴彩虹苑","electricity":195570,"cooling":129000,"water":3871},{"month":"2026-04","project":"深合办公楼","electricity":34521,"cooling":0,"water":165},{"month":"2026-04","project":"超算中心","electricity":96240,"cooling":0,"water":130}],"projectSeries":[{"project":"艺术中心","hasYoY":true,"availableMonths":["2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04"],"latest":{"month":"2026-04","project":"艺术中心","electricity":323855,"cooling":339200,"water":2343},"mom":{"electricity":{"current":323855,"base":233936,"change":0.38437435879898774},"cooling":{"current":339200,"base":30900,"change":9.977346278317151},"water":{"current":2343,"base":2759,"change":-0.15077926785067053}},"yoy":{"electricity":{"current":323855,"base":233968,"change":0.38418501675442795},"cooling":{"current":339200,"base":250100,"change":0.3562574970011995},"water":{"current":2343,"base":1139,"change":1.0570676031606672}},"byYear":{"electricity":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[198222,181672,229145,233968,259594,267352,289952,360365,375912,334573,263470,237518],"2026":[192728,207409,233936,323855,null,null,null,null,null,null,null,null]},"cooling":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[64870,96220,149400,250100,329100,504700,483400,703700,637200,212500,94300,92300],"2026":[29600,3800,30900,339200,null,null,null,null,null,null,null,null]},"water":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[1677,2149,2266,1139,1075,1075,843,953,1409,2076,1905,1863],"2026":[3026,1793,2759,2343,null,null,null,null,null,null,null,null]}},"trend":[{"month":"2025-01","project":"艺术中心","electricity":198222,"cooling":64870,"water":1677},{"month":"2025-02","project":"艺术中心","electricity":181672,"cooling":96220,"water":2149},{"month":"2025-03","project":"艺术中心","electricity":229145,"cooling":149400,"water":2266},{"month":"2025-04","project":"艺术中心","electricity":233968,"cooling":250100,"water":1139},{"month":"2025-05","project":"艺术中心","electricity":259594,"cooling":329100,"water":1075},{"month":"2025-06","project":"艺术中心","electricity":267352,"cooling":504700,"water":1075},{"month":"2025-07","project":"艺术中心","electricity":289952,"cooling":483400,"water":843},{"month":"2025-08","project":"艺术中心","electricity":360365,"cooling":703700,"water":953},{"month":"2025-09","project":"艺术中心","electricity":375912,"cooling":637200,"water":1409},{"month":"2025-10","project":"艺术中心","electricity":334573,"cooling":212500,"water":2076},{"month":"2025-11","project":"艺术中心","electricity":263470,"cooling":94300,"water":1905},{"month":"2025-12","project":"艺术中心","electricity":237518,"cooling":92300,"water":1863},{"month":"2026-01","project":"艺术中心","electricity":192728,"cooling":29600,"water":3026},{"month":"2026-02","project":"艺术中心","electricity":207409,"cooling":3800,"water":1793},{"month":"2026-03","project":"艺术中心","electricity":233936,"cooling":30900,"water":2759},{"month":"2026-04","project":"艺术中心","electricity":323855,"cooling":339200,"water":2343}]},{"project":"横琴彩虹苑","hasYoY":true,"availableMonths":["2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04"],"latest":{"month":"2026-04","project":"横琴彩虹苑","electricity":195570,"cooling":129000,"water":3871},"mom":{"electricity":{"current":195570,"base":191460,"change":0.02146662488248198},"cooling":null,"water":{"current":3871,"base":4388,"change":-0.11782133090246126}},"yoy":{"electricity":{"current":195570,"base":142440,"change":0.37299915754001683},"cooling":{"current":129000,"base":70000,"change":0.8428571428571429},"water":{"current":3871,"base":2967,"change":0.3046848668688911}},"byYear":{"electricity":{"2024":[39030,52181,72792,114672,121332,145371,169620,161553,157686,145131,129793,128370],"2025":[130737,124140,139080,142440,187305,199467,221466,227862,250188,228063,208215,200904],"2026":[241983,174678,191460,195570,null,null,null,null,null,null,null,null]},"cooling":{"2024":[0,0,0,143430,148120,251640,339270,336900,292980,198840,76420,0],"2025":[0,0,0,70000,253990,356220,433590,380560,383260,278840,59110,0],"2026":[0,0,0,129000,null,null,null,null,null,null,null,null]},"water":{"2024":[424,488,1223,1536,1796,1919,2629,2502,2612,2721,3052,2835],"2025":[2989,2693,3086,2967,2914,3126,3702,3769,3691,3469.8,4086.2,4457],"2026":[4581,2910,4388,3871,null,null,null,null,null,null,null,null]}},"trend":[{"month":"2024-01","project":"横琴彩虹苑","electricity":39030,"cooling":0,"water":424},{"month":"2024-02","project":"横琴彩虹苑","electricity":52181,"cooling":0,"water":488},{"month":"2024-03","project":"横琴彩虹苑","electricity":72792,"cooling":0,"water":1223},{"month":"2024-04","project":"横琴彩虹苑","electricity":114672,"cooling":143430,"water":1536},{"month":"2024-05","project":"横琴彩虹苑","electricity":121332,"cooling":148120,"water":1796},{"month":"2024-06","project":"横琴彩虹苑","electricity":145371,"cooling":251640,"water":1919},{"month":"2024-07","project":"横琴彩虹苑","electricity":169620,"cooling":339270,"water":2629},{"month":"2024-08","project":"横琴彩虹苑","electricity":161553,"cooling":336900,"water":2502},{"month":"2024-09","project":"横琴彩虹苑","electricity":157686,"cooling":292980,"water":2612},{"month":"2024-10","project":"横琴彩虹苑","electricity":145131,"cooling":198840,"water":2721},{"month":"2024-11","project":"横琴彩虹苑","electricity":129793,"cooling":76420,"water":3052},{"month":"2024-12","project":"横琴彩虹苑","electricity":128370,"cooling":0,"water":2835},{"month":"2025-01","project":"横琴彩虹苑","electricity":130737,"cooling":0,"water":2989},{"month":"2025-02","project":"横琴彩虹苑","electricity":124140,"cooling":0,"water":2693},{"month":"2025-03","project":"横琴彩虹苑","electricity":139080,"cooling":0,"water":3086},{"month":"2025-04","project":"横琴彩虹苑","electricity":142440,"cooling":70000,"water":2967},{"month":"2025-05","project":"横琴彩虹苑","electricity":187305,"cooling":253990,"water":2914},{"month":"2025-06","project":"横琴彩虹苑","electricity":199467,"cooling":356220,"water":3126},{"month":"2025-07","project":"横琴彩虹苑","electricity":221466,"cooling":433590,"water":3702},{"month":"2025-08","project":"横琴彩虹苑","electricity":227862,"cooling":380560,"water":3769},{"month":"2025-09","project":"横琴彩虹苑","electricity":250188,"cooling":383260,"water":3691},{"month":"2025-10","project":"横琴彩虹苑","electricity":228063,"cooling":278840,"water":3469.8},{"month":"2025-11","project":"横琴彩虹苑","electricity":208215,"cooling":59110,"water":4086.2},{"month":"2025-12","project":"横琴彩虹苑","electricity":200904,"cooling":0,"water":4457},{"month":"2026-01","project":"横琴彩虹苑","electricity":241983,"cooling":0,"water":4581},{"month":"2026-02","project":"横琴彩虹苑","electricity":174678,"cooling":0,"water":2910},{"month":"2026-03","project":"横琴彩虹苑","electricity":191460,"cooling":0,"water":4388},{"month":"2026-04","project":"横琴彩虹苑","electricity":195570,"cooling":129000,"water":3871}]},{"project":"深合办公楼","hasYoY":false,"availableMonths":["2025-12","2026-01","2026-02","2026-03","2026-04"],"latest":{"month":"2026-04","project":"深合办公楼","electricity":34521,"cooling":0,"water":165},"mom":{"electricity":{"current":34521,"base":29743,"change":0.160642840332179},"cooling":null,"water":{"current":165,"base":152,"change":0.08552631578947369}},"yoy":{"electricity":null,"cooling":null,"water":null},"byYear":{"electricity":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[null,null,null,null,null,null,null,null,null,null,null,25550],"2026":[26469,21816,29743,34521,null,null,null,null,null,null,null,null]},"cooling":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[null,null,null,null,null,null,null,null,null,null,null,null],"2026":[null,null,null,null,null,null,null,null,null,null,null,null]},"water":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[null,null,null,null,null,null,null,null,null,null,null,167],"2026":[156,112,152,165,null,null,null,null,null,null,null,null]}},"trend":[{"month":"2025-12","project":"深合办公楼","electricity":25550,"cooling":0,"water":167},{"month":"2026-01","project":"深合办公楼","electricity":26469,"cooling":0,"water":156},{"month":"2026-02","project":"深合办公楼","electricity":21816,"cooling":0,"water":112},{"month":"2026-03","project":"深合办公楼","electricity":29743,"cooling":0,"water":152},{"month":"2026-04","project":"深合办公楼","electricity":34521,"cooling":0,"water":165}]},{"project":"超算中心","hasYoY":false,"availableMonths":["2025-12","2026-01","2026-02","2026-03","2026-04"],"latest":{"month":"2026-04","project":"超算中心","electricity":96240,"cooling":0,"water":130},"mom":{"electricity":{"current":96240,"base":99600,"change":-0.033734939759036145},"cooling":null,"water":{"current":130,"base":439,"change":-0.7038724373576309}},"yoy":{"electricity":null,"cooling":null,"water":null},"byYear":{"electricity":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[null,null,null,null,null,null,null,null,null,null,null,99600],"2026":[96720,84960,99600,96240,null,null,null,null,null,null,null,null]},"cooling":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[null,null,null,null,null,null,null,null,null,null,null,0],"2026":[0,0,0,0,null,null,null,null,null,null,null,null]},"water":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[null,null,null,null,null,null,null,null,null,null,null,842],"2026":[436,319,439,130,null,null,null,null,null,null,null,null]}},"trend":[{"month":"2025-12","project":"超算中心","electricity":99600,"cooling":0,"water":842},{"month":"2026-01","project":"超算中心","electricity":96720,"cooling":0,"water":436},{"month":"2026-02","project":"超算中心","electricity":84960,"cooling":0,"water":319},{"month":"2026-03","project":"超算中心","electricity":99600,"cooling":0,"water":439},{"month":"2026-04","project":"超算中心","electricity":96240,"cooling":0,"water":130}]},{"project":"天沁园","hasYoY":false,"availableMonths":["2025-12","2026-01","2026-02"],"latest":{"month":"2026-04","project":"天沁园","electricity":0,"cooling":0,"water":0},"mom":{"electricity":null,"cooling":null,"water":null},"yoy":{"electricity":null,"cooling":null,"water":null},"byYear":{"electricity":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[null,null,null,null,null,null,null,null,null,null,null,null],"2026":[null,null,null,null,null,null,null,null,null,null,null,null]},"cooling":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[null,null,null,null,null,null,null,null,null,null,null,null],"2026":[null,null,null,null,null,null,null,null,null,null,null,null]},"water":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[null,null,null,null,null,null,null,null,null,null,null,2301],"2026":[1381,1262,null,null,null,null,null,null,null,null,null,null]}},"trend":[{"month":"2025-12","project":"天沁园","electricity":0,"cooling":0,"water":2301},{"month":"2026-01","project":"天沁园","electricity":0,"cooling":0,"water":1381},{"month":"2026-02","project":"天沁园","electricity":0,"cooling":0,"water":1262}]}],"comparableYoY":[{"project":"艺术中心","electricity":{"current":323855,"base":233968,"change":0.38418501675442795},"cooling":{"current":339200,"base":250100,"change":0.3562574970011995},"water":{"current":2343,"base":1139,"change":1.0570676031606672}},{"project":"横琴彩虹苑","electricity":{"current":195570,"base":142440,"change":0.37299915754001683},"cooling":{"current":129000,"base":70000,"change":0.8428571428571429},"water":{"current":3871,"base":2967,"change":0.3046848668688911}}],"feeSummary":{"2026-03":{"electricityFee":126832.49,"waterFee":12656.26,"coolingFee":0,"totalFee":139488.75},"2026-04":{"electricityFee":128302.08,"waterFee":10944.17,"coolingFee":63955.65,"totalFee":203201.9}},"meta":{"dailyRecords":2943,"historyRecords":114,"publicRecords":26,"feeRecords":28}};
+    const cockpit = {"latestMonth":"2026-05","previousMonth":"2026-04","nextMonth":"2026-06","platformTrend":[{"month":"2025-12","electricity":563572,"cooling":92300,"water":9630},{"month":"2026-01","electricity":557900,"cooling":29600,"water":9580},{"month":"2026-02","electricity":488863,"cooling":3800,"water":6396},{"month":"2026-03","electricity":554739,"cooling":30900,"water":7738},{"month":"2026-04","electricity":650186,"cooling":468200,"water":6509},{"month":"2026-05","electricity":982384,"cooling":550572.03,"water":7074}],"latest":{"month":"2026-05","electricity":982384,"cooling":550572.03,"water":7074},"previous":{"month":"2026-04","electricity":650186,"cooling":468200,"water":6509},"latestProjects":[{"month":"2026-05","project":"艺术中心","electricity":318593,"cooling":356600,"water":2131},{"month":"2026-05","project":"横琴彩虹苑","electricity":271281,"cooling":193570,"water":3939},{"month":"2026-05","project":"深合办公楼","electricity":38750,"cooling":0,"water":149},{"month":"2026-05","project":"超算中心","electricity":353760,"cooling":402.03,"water":73},{"month":"2026-05","project":"天沁园","electricity":0,"cooling":0,"water":782}],"topProjectByType":{"electricity":{"month":"2026-05","project":"超算中心","electricity":353760,"cooling":402.03,"water":73},"cooling":{"month":"2026-05","project":"艺术中心","electricity":318593,"cooling":356600,"water":2131},"water":{"month":"2026-05","project":"横琴彩虹苑","electricity":271281,"cooling":193570,"water":3939}},"projectSeries":[{"project":"艺术中心","hasYoY":true,"availableMonths":["2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05"],"latest":{"month":"2026-05","project":"艺术中心","electricity":318593,"cooling":356600,"water":2131},"mom":{"electricity":{"current":318593,"base":323855,"change":-0.016248012227694494},"cooling":{"current":356600,"base":339200,"change":0.05129716981132076},"water":{"current":2131,"base":2343,"change":-0.09048228766538625}},"yoy":{"electricity":{"current":318593,"base":259594,"change":0.22727412806151143},"cooling":{"current":356600,"base":329100,"change":0.08356122759039805},"water":{"current":2131,"base":1075,"change":0.9823255813953489}},"byYear":{"electricity":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[198222,181672,229145,233968,259594,267352,289952,360365,375912,334573,263470,237518],"2026":[192728,207409,233936,323855,318593,null,null,null,null,null,null,null]},"cooling":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[64870,96220,149400,250100,329100,504700,483400,703700,637200,212500,94300,92300],"2026":[29600,3800,30900,339200,356600,null,null,null,null,null,null,null]},"water":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[1677,2149,2266,1139,1075,1075,843,953,1409,2076,1905,1863],"2026":[3026,1793,2759,2343,2131,null,null,null,null,null,null,null]}},"trend":[{"month":"2025-01","project":"艺术中心","electricity":198222,"cooling":64870,"water":1677},{"month":"2025-02","project":"艺术中心","electricity":181672,"cooling":96220,"water":2149},{"month":"2025-03","project":"艺术中心","electricity":229145,"cooling":149400,"water":2266},{"month":"2025-04","project":"艺术中心","electricity":233968,"cooling":250100,"water":1139},{"month":"2025-05","project":"艺术中心","electricity":259594,"cooling":329100,"water":1075},{"month":"2025-06","project":"艺术中心","electricity":267352,"cooling":504700,"water":1075},{"month":"2025-07","project":"艺术中心","electricity":289952,"cooling":483400,"water":843},{"month":"2025-08","project":"艺术中心","electricity":360365,"cooling":703700,"water":953},{"month":"2025-09","project":"艺术中心","electricity":375912,"cooling":637200,"water":1409},{"month":"2025-10","project":"艺术中心","electricity":334573,"cooling":212500,"water":2076},{"month":"2025-11","project":"艺术中心","electricity":263470,"cooling":94300,"water":1905},{"month":"2025-12","project":"艺术中心","electricity":237518,"cooling":92300,"water":1863},{"month":"2026-01","project":"艺术中心","electricity":192728,"cooling":29600,"water":3026},{"month":"2026-02","project":"艺术中心","electricity":207409,"cooling":3800,"water":1793},{"month":"2026-03","project":"艺术中心","electricity":233936,"cooling":30900,"water":2759},{"month":"2026-04","project":"艺术中心","electricity":323855,"cooling":339200,"water":2343},{"month":"2026-05","project":"艺术中心","electricity":318593,"cooling":356600,"water":2131}]},{"project":"横琴彩虹苑","hasYoY":true,"availableMonths":["2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05"],"latest":{"month":"2026-05","project":"横琴彩虹苑","electricity":271281,"cooling":193570,"water":3939},"mom":{"electricity":{"current":271281,"base":195570,"change":0.3871299279030526},"cooling":{"current":193570,"base":129000,"change":0.5005426356589148},"water":{"current":3939,"base":3871,"change":0.017566520278997674}},"yoy":{"electricity":{"current":271281,"base":187305,"change":0.44833827180267477},"cooling":{"current":193570,"base":253990,"change":-0.23788338123548172},"water":{"current":3939,"base":2914,"change":0.3517501715854496}},"byYear":{"electricity":{"2024":[39030,52181,72792,114672,121332,145371,169620,161553,157686,145131,129793,128370],"2025":[130737,124140,139080,142440,187305,199467,221466,227862,250188,228063,208215,200904],"2026":[241983,174678,191460,195570,271281,null,null,null,null,null,null,null]},"cooling":{"2024":[0,0,0,143430,148120,251640,339270,336900,292980,198840,76420,0],"2025":[0,0,0,70000,253990,356220,433590,380560,383260,278840,59110,0],"2026":[0,0,0,129000,193570,null,null,null,null,null,null,null]},"water":{"2024":[424,488,1223,1536,1796,1919,2629,2502,2612,2721,3052,2835],"2025":[2989,2693,3086,2967,2914,3126,3702,3769,3691,3469.8,4086.2,4457],"2026":[4581,2910,4388,3871,3939,null,null,null,null,null,null,null]}},"trend":[{"month":"2024-01","project":"横琴彩虹苑","electricity":39030,"cooling":0,"water":424},{"month":"2024-02","project":"横琴彩虹苑","electricity":52181,"cooling":0,"water":488},{"month":"2024-03","project":"横琴彩虹苑","electricity":72792,"cooling":0,"water":1223},{"month":"2024-04","project":"横琴彩虹苑","electricity":114672,"cooling":143430,"water":1536},{"month":"2024-05","project":"横琴彩虹苑","electricity":121332,"cooling":148120,"water":1796},{"month":"2024-06","project":"横琴彩虹苑","electricity":145371,"cooling":251640,"water":1919},{"month":"2024-07","project":"横琴彩虹苑","electricity":169620,"cooling":339270,"water":2629},{"month":"2024-08","project":"横琴彩虹苑","electricity":161553,"cooling":336900,"water":2502},{"month":"2024-09","project":"横琴彩虹苑","electricity":157686,"cooling":292980,"water":2612},{"month":"2024-10","project":"横琴彩虹苑","electricity":145131,"cooling":198840,"water":2721},{"month":"2024-11","project":"横琴彩虹苑","electricity":129793,"cooling":76420,"water":3052},{"month":"2024-12","project":"横琴彩虹苑","electricity":128370,"cooling":0,"water":2835},{"month":"2025-01","project":"横琴彩虹苑","electricity":130737,"cooling":0,"water":2989},{"month":"2025-02","project":"横琴彩虹苑","electricity":124140,"cooling":0,"water":2693},{"month":"2025-03","project":"横琴彩虹苑","electricity":139080,"cooling":0,"water":3086},{"month":"2025-04","project":"横琴彩虹苑","electricity":142440,"cooling":70000,"water":2967},{"month":"2025-05","project":"横琴彩虹苑","electricity":187305,"cooling":253990,"water":2914},{"month":"2025-06","project":"横琴彩虹苑","electricity":199467,"cooling":356220,"water":3126},{"month":"2025-07","project":"横琴彩虹苑","electricity":221466,"cooling":433590,"water":3702},{"month":"2025-08","project":"横琴彩虹苑","electricity":227862,"cooling":380560,"water":3769},{"month":"2025-09","project":"横琴彩虹苑","electricity":250188,"cooling":383260,"water":3691},{"month":"2025-10","project":"横琴彩虹苑","electricity":228063,"cooling":278840,"water":3469.8},{"month":"2025-11","project":"横琴彩虹苑","electricity":208215,"cooling":59110,"water":4086.2},{"month":"2025-12","project":"横琴彩虹苑","electricity":200904,"cooling":0,"water":4457},{"month":"2026-01","project":"横琴彩虹苑","electricity":241983,"cooling":0,"water":4581},{"month":"2026-02","project":"横琴彩虹苑","electricity":174678,"cooling":0,"water":2910},{"month":"2026-03","project":"横琴彩虹苑","electricity":191460,"cooling":0,"water":4388},{"month":"2026-04","project":"横琴彩虹苑","electricity":195570,"cooling":129000,"water":3871},{"month":"2026-05","project":"横琴彩虹苑","electricity":271281,"cooling":193570,"water":3939}]},{"project":"深合办公楼","hasYoY":false,"availableMonths":["2025-12","2026-01","2026-02","2026-03","2026-04","2026-05"],"latest":{"month":"2026-05","project":"深合办公楼","electricity":38750,"cooling":0,"water":149},"mom":{"electricity":{"current":38750,"base":34521,"change":0.1225051417977463},"cooling":null,"water":{"current":149,"base":165,"change":-0.09696969696969697}},"yoy":{"electricity":null,"cooling":null,"water":null},"byYear":{"electricity":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[null,null,null,null,null,null,null,null,null,null,null,25550],"2026":[26469,21816,29743,34521,38750,null,null,null,null,null,null,null]},"cooling":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[null,null,null,null,null,null,null,null,null,null,null,null],"2026":[null,null,null,null,null,null,null,null,null,null,null,null]},"water":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[null,null,null,null,null,null,null,null,null,null,null,167],"2026":[156,112,152,165,149,null,null,null,null,null,null,null]}},"trend":[{"month":"2025-12","project":"深合办公楼","electricity":25550,"cooling":0,"water":167},{"month":"2026-01","project":"深合办公楼","electricity":26469,"cooling":0,"water":156},{"month":"2026-02","project":"深合办公楼","electricity":21816,"cooling":0,"water":112},{"month":"2026-03","project":"深合办公楼","electricity":29743,"cooling":0,"water":152},{"month":"2026-04","project":"深合办公楼","electricity":34521,"cooling":0,"water":165},{"month":"2026-05","project":"深合办公楼","electricity":38750,"cooling":0,"water":149}]},{"project":"超算中心","hasYoY":false,"availableMonths":["2025-12","2026-01","2026-02","2026-03","2026-04","2026-05"],"latest":{"month":"2026-05","project":"超算中心","electricity":353760,"cooling":402.03,"water":73},"mom":{"electricity":{"current":353760,"base":96240,"change":2.6758104738154613},"cooling":null,"water":{"current":73,"base":130,"change":-0.43846153846153846}},"yoy":{"electricity":null,"cooling":null,"water":null},"byYear":{"electricity":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[null,null,null,null,null,null,null,null,null,null,null,99600],"2026":[96720,84960,99600,96240,353760,null,null,null,null,null,null,null]},"cooling":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[null,null,null,null,null,null,null,null,null,null,null,0],"2026":[0,0,0,0,402.03,null,null,null,null,null,null,null]},"water":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[null,null,null,null,null,null,null,null,null,null,null,842],"2026":[436,319,439,130,73,null,null,null,null,null,null,null]}},"trend":[{"month":"2025-12","project":"超算中心","electricity":99600,"cooling":0,"water":842},{"month":"2026-01","project":"超算中心","electricity":96720,"cooling":0,"water":436},{"month":"2026-02","project":"超算中心","electricity":84960,"cooling":0,"water":319},{"month":"2026-03","project":"超算中心","electricity":99600,"cooling":0,"water":439},{"month":"2026-04","project":"超算中心","electricity":96240,"cooling":0,"water":130},{"month":"2026-05","project":"超算中心","electricity":353760,"cooling":402.03,"water":73}]},{"project":"天沁园","hasYoY":false,"availableMonths":["2025-12","2026-01","2026-02","2026-05"],"latest":{"month":"2026-05","project":"天沁园","electricity":0,"cooling":0,"water":782},"mom":{"electricity":null,"cooling":null,"water":null},"yoy":{"electricity":null,"cooling":null,"water":null},"byYear":{"electricity":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[null,null,null,null,null,null,null,null,null,null,null,null],"2026":[null,null,null,null,null,null,null,null,null,null,null,null]},"cooling":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[null,null,null,null,null,null,null,null,null,null,null,null],"2026":[null,null,null,null,null,null,null,null,null,null,null,null]},"water":{"2024":[null,null,null,null,null,null,null,null,null,null,null,null],"2025":[null,null,null,null,null,null,null,null,null,null,null,2301],"2026":[1381,1262,null,null,782,null,null,null,null,null,null,null]}},"trend":[{"month":"2025-12","project":"天沁园","electricity":0,"cooling":0,"water":2301},{"month":"2026-01","project":"天沁园","electricity":0,"cooling":0,"water":1381},{"month":"2026-02","project":"天沁园","electricity":0,"cooling":0,"water":1262},{"month":"2026-05","project":"天沁园","electricity":0,"cooling":0,"water":782}]}],"comparableYoY":[{"project":"艺术中心","electricity":{"current":318593,"base":259594,"change":0.22727412806151143},"cooling":{"current":356600,"base":329100,"change":0.08356122759039805},"water":{"current":2131,"base":1075,"change":0.9823255813953489}},{"project":"横琴彩虹苑","electricity":{"current":271281,"base":187305,"change":0.44833827180267477},"cooling":{"current":193570,"base":253990,"change":-0.23788338123548172},"water":{"current":3939,"base":2914,"change":0.3517501715854496}}],"feeSummary":{"2026-03":{"electricityFee":126832.49,"waterFee":12656.26,"coolingFee":0,"totalFee":139488.75},"2026-04":{"electricityFee":128302.08,"waterFee":10944.17,"coolingFee":63955.65,"totalFee":203201.9}},"meta":{"dailyRecords":3676,"historyRecords":131,"publicRecords":26,"feeRecords":28}};
     const energyTypes = [{"key":"electricity","label":"用电","type":"用电","unit":"kWh","color":"#146C94"},{"key":"cooling","label":"用冷","type":"用冷","unit":"kWh","color":"#D07A18"},{"key":"water","label":"用水","type":"用水","unit":"m³","color":"#2A7D5F"}];
     const yearColors = {"2024":"#7C8AA0","2025":"#146C94","2026":"#D07A18"};
     const fmt = (v) => Number(v || 0).toLocaleString("zh-CN", { maximumFractionDigits: 0 });
